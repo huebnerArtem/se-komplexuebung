@@ -1,0 +1,18 @@
+@startuml Sequence Diagram Beispiel: Gleichstrommotor-Simulation
+actor User
+participant "Simulation" as Simulation
+participant "DC_Motor" as Motor
+participant "PID_Controller" as Controller      
+User -> Simulation: startSimulation()
+Simulation -> Motor: initializeParameters()
+Motor --> Simulation: parametersInitialized()
+Simulation -> Controller: enableRegler()
+Controller --> Simulation: reglerEnabled()
+Simulation -> Motor: runStep(dt)
+Motor --> Simulation: motorState
+Simulation -> Controller: compute(setpoint, measured_value)
+Controller --> Simulation: controlSignal
+Simulation -> Motor: applyControl(controlSignal)
+Motor --> Simulation: updatedMotorState
+Simulation --> User: displayResults(updatedMotorState)
+@enduml

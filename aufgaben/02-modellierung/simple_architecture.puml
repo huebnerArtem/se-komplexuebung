@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+package "motorsim" {
+  class MotorSim {
+    - A : np.ndarray
+    - B : np.ndarray
+    - x : np.ndarray
+    - logger : List[np.ndarray]
+    + df : pandas.DataFrame
+    + __init__(R, L, J, km, kr, kp)
+    + step(u, dt) : void
+    + run(x0, t_end, ref) : float
+  }
+}
+
+' ==== Externe Bibliotheken (optional) ====
+class pandas.DataFrame <<library>> {
+}
+
+class "matplotlib.pyplot" <<library>> {
+}
+
+MotorSim --> "pandas.DataFrame" : uses
+MotorSim --> "matplotlib.pyplot" : uses
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml Use Case Diagram: Gleichstrommotor-Simulation
+left to right direction
+
+actor Student
+actor Ingenieur
+actor Forscher
+actor Entwickler
+
+rectangle "Gleichstrommotor-Simulation" {
+  (Simulation starten) as UC1
+  (Parameter anpassen) as UC2
+  (Ergebnisse visualisieren) as UC3
+  (Regler testen) as UC4
+  (Simulation speichern und laden) as UC5
+}
+
+Student --> UC1
+Ingenieur --> UC1
+Forscher --> UC1
+
+Ingenieur --> UC2
+Forscher --> UC2
+
+Forscher --> UC3
+Ingenieur --> UC3
+
+Entwickler --> UC4
+Ingenieur --> UC4
+
+Student --> UC5
+Ingenieur --> UC5
+Forscher --> UC5
+
+
+@enduml

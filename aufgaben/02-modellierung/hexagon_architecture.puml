@@ -1,0 +1,25 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "Core (Domain)" {
+  class Simulator
+  class DataLogger
+  interface PlantModelPort
+  interface PlantControllerPort
+  interface IntegratorPort
+}
+
+package "Adapters (Outer Hexagon)" {
+  class DCMotorModel
+  class PIDController
+  class EulerIntegrator
+  class RK4Integrator
+}
+
+DCMotorModel ..|> PlantModelPort
+PIDController ..|> PlantControllerPort
+EulerIntegrator ..|> IntegratorPort
+RK4Integrator ..|> IntegratorPort
+
+
+@enduml

@@ -1,0 +1,52 @@
+@startuml Gleichstrommotor
+left to right direction
+
+title Gleichstrommotor – Use-Case-Diagramm: „Simulation starten“
+
+actor Benutzer
+actor Student   as A1
+actor Ingenieur as A2
+actor Forscher  as A3
+
+A1 -|> Benutzer
+A2 -|> Benutzer
+A3 -|> Benutzer
+
+rectangle "Gleichstrommotor-Simulationssystem" as System {
+  usecase "Simulation starten" as UC0
+  usecase "Simulation initialisieren\n(mit Parametern)" as UC1
+  usecase "Bestätigungs-\nnachricht anzeigen" as UC2
+  usecase "Simulation ausführen\n(Echtzeit)" as UC3
+  usecase "Ergebnisse anzeigen" as UC4
+  usecase "Aktuelle Parameter verwenden" as UC5
+
+  Benutzer --> UC0
+  UC0 --> UC1 : <<include>>
+  UC0 --> UC2 : <<include>>
+  UC0 --> UC3 : <<include>>
+  UC0 --> UC4 : <<include>>
+
+  ' Alternativfluss: Nicht-Standard-Parameter
+  UC5 ..> UC1 : <<extend>>\n[Bedingung: Parameter ≠ Standard]
+}
+
+' Vor- & Nachbedingungen
+note right of UC0
+Vorbedingungen:
+• Anwendung ist geöffnet
+• Standardparameter sind geladen
+Nachbedingungen:
+• Simulation läuft
+• Ergebnisse werden angezeigt
+end note
+
+' Hauptfluss als erklärende Notiz
+note bottom of UC0
+Hauptfluss:
+1) Benutzer betätigt Start
+2) System initialisiert mit Standardparametern
+   (z. B. U=12 V, Last=0 Nm)
+3) System zeigt Bestätigung
+4) Simulation läuft und zeigt Ergebnisse in Echtzeit
+end note
+@enduml
